@@ -1,0 +1,58 @@
+[
+  {
+    "file": "iphone-white-front.jpg",
+    "url": "https://tradelinestores.com/cdn/shop/files/IMG-14828722_m_jpg_0.jpg?v=1770931139&width=1600",
+    "page": "https://tradelinestores.com/products/iphone-16-mye93zd-a",
+    "view": "front",
+    "color": "white"
+  },
+  {
+    "file": "iphone-white-back.jpg",
+    "url": "https://tradelinestores.com/cdn/shop/files/IMG-14828723_m_jpg_0.jpg?v=1770931139&width=1600",
+    "page": "https://tradelinestores.com/products/iphone-16-mye93zd-a",
+    "view": "back",
+    "color": "white"
+  },
+  {
+    "file": "iphone-black-front.jpg",
+    "url": "https://tradelinestores.com/cdn/shop/files/IMG-14828177_m_jpg_0.jpg?v=1770932018&width=1600",
+    "page": "https://tradelinestores.com/products/iphone-16-mye73zd-a",
+    "view": "front",
+    "color": "black"
+  },
+  {
+    "file": "iphone-black-back.jpg",
+    "url": "https://tradelinestores.com/cdn/shop/files/IMG-14828178_m_jpg_0.jpg?v=1770932018&width=1600",
+    "page": "https://tradelinestores.com/products/iphone-16-mye73zd-a",
+    "view": "back",
+    "color": "black"
+  },
+  {
+    "file": "iphone-blue-front.jpg",
+    "url": "https://tradelinestores.com/cdn/shop/files/IMG-14828661_m_jpg_0.jpg?v=1770931933&width=1600",
+    "page": "https://tradelinestores.com/products/iphone-16-myec3zd-a",
+    "view": "front",
+    "color": "blue"
+  },
+  {
+    "file": "iphone-blue-back.jpg",
+    "url": "https://tradelinestores.com/cdn/shop/files/IMG-14828662_m_jpg_0.jpg?v=1770931933&width=1600",
+    "page": "https://tradelinestores.com/products/iphone-16-myec3zd-a",
+    "view": "back",
+    "color": "blue"
+  },
+  {
+    "file": "iphone-pink-front.jpg",
+    "url": "https://tradelinestores.com/cdn/shop/files/IMG-14828204_m_jpg_0.jpg?v=1770931168&width=1600",
+    "page": "https://tradelinestores.com/products/iphone-16-myea3zd-a",
+    "view": "front",
+    "color": "pink"
+  },
+  {
+    "file": "iphone-pink-back.jpg",
+    "url": "https://tradelinestores.com/cdn/shop/files/IMG-14828205_m_jpg_0.jpg?v=1770931168&width=1600",
+    "page": "https://tradelinestores.com/products/iphone-16-myea3zd-a",
+    "view": "back",
+    "color": "pink"
+  }
+]

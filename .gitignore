@@ -1,0 +1,15 @@
+node_modules/
+dist/
+artifacts/
+assets/source-*.html
+.DS_Store
+Thumbs.db
+
+# Local secrets and runtime output
+.env
+.env.*
+!.env.example
+*.log
+*.pid
+*.pem
+*.key
