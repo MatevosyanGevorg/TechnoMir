@@ -37,12 +37,65 @@ export function animateImage(image,src,alt){
   image.src=src;image.alt=alt;
   if(!reducedMotion())image.animate([{opacity:.25,transform:'translateY(8px) scale(.98)'},{opacity:1,transform:'translateY(0) scale(1)'}],{duration:650,easing:'cubic-bezier(.22,1,.36,1)'});
 }
-export function revealElements(root=document){
-  const elements=root.querySelectorAll('[data-reveal]');
-  if(reducedMotion())return;
-  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
-    if(entry.isIntersecting){entry.target.classList.remove('reveal-pending');entry.target.animate([{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'translateY(0)'}],{duration:950,delay:Number(entry.target.dataset.delay||0),easing:'cubic-bezier(.22,1,.36,1)',fill:'both'});observer.unobserve(entry.target);}
-  }),{threshold:.07});
-  elements.forEach(el=>{el.classList.add('reveal-pending');observer.observe(el);});
-  return ()=>observer.disconnect();
+export function createBlockReveals(){
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const registered = new WeakSet();
+  const waiting = new Set();
+  const playing = new Map();
+  const observer = new IntersectionObserver(entries => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting || !waiting.has(target)) continue;
+      release(target);
+      if (target.isConnected && !motion.matches) play(target);
+    }
+  }, { rootMargin: '0px 0px 24px' });
+
+  function release(element){
+    observer.unobserve(element);
+    waiting.delete(element);
+    element.classList.remove('reveal-pending');
+  }
+
+  function play(element){
+    playing.get(element)?.cancel();
+    const animation = element.animate([
+      { opacity: 0, translate: '0 12px' },
+      { opacity: 1, translate: 'none' },
+    ], { duration: 720, easing: 'cubic-bezier(.32,0,.24,1)' });
+    playing.set(element, animation);
+    const clear = () => { if (playing.get(element) === animation) playing.delete(element); };
+    animation.finished.then(clear, clear);
+  }
+
+  document.addEventListener('focusin', event => {
+    const block = event.target.closest('[data-reveal]');
+    if (!block || !event.target.matches(':focus-visible')) return;
+    if (waiting.has(block)) release(block);
+    playing.get(block)?.cancel();
+  });
+  motion.addEventListener('change', () => {
+    if (!motion.matches) return;
+    waiting.forEach(release);
+    playing.forEach(animation => animation.cancel());
+  });
+
+  function refresh(root = document, visibleKeys){
+    waiting.forEach(element => { if (!element.isConnected) release(element); });
+    playing.forEach((animation, element) => { if (!element.isConnected) animation.cancel(); });
+    for (const element of root.querySelectorAll('[data-reveal]')) {
+      if (registered.has(element)) continue;
+      registered.add(element);
+      if (motion.matches || visibleKeys?.has(element.dataset.reveal) || element.matches(':focus-within')) continue;
+      waiting.add(element);
+      element.classList.add('reveal-pending');
+      observer.observe(element);
+    }
+  }
+
+  function replay(element){
+    if (waiting.has(element)) release(element);
+    if (!motion.matches) play(element);
+  }
+
+  return { refresh, replay };
 }

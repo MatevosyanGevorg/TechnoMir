@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const destination = resolve(root, 'dist');
-const runtime = (await readdir(root)).filter(name => name === 'index.html' || /\.(js|css)$/.test(name));
+const runtime = (await readdir(root)).filter(name => ['index.html', '404.html'].includes(name) || /\.(js|css)$/.test(name));
 const assets = (await readdir(join(root, 'assets'))).filter(name => /\.(webp|svg|woff2|css)$/.test(name));
 const files = [...runtime, ...assets.map(name => `assets/${name}`)];
 await mkdir(join(destination, 'assets'), { recursive: true });

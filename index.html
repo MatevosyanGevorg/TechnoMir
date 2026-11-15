@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="ТехноМир — устройства Apple для работы, творчества и каждого дня. Каталог, сравнение и выбор устройств.">
-  <title>ТехноМир — на каждый день</title>
+  <meta name="description" content="Каталог устройств Apple в ТехноМире: iPhone, Mac, iPad и AirPods. Выбор конфигурации и сравнение моделей.">
+  <title>ТехноМир — техника Apple</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -27,23 +27,21 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к содержимому</a>
-  <div class="topline"><span>Новая техника Apple. Всё самое нужное.</span><span>Россия <span class="topline-separator">/</span> ₽</span></div>
   <header class="site-header">
     <a class="wordmark" href="#/" aria-label="ТехноМир — главная">ТехноМир<span>.</span></a>
     <nav aria-label="Основная навигация"><button type="button" class="nav-catalog" aria-label="Открыть каталог">Каталог</button><a class="nav-help" href="#/help">Помощь</a></nav>
-    <form class="header-search" role="search"><label class="sr-only" for="global-search">Поиск по каталогу</label><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><input id="global-search" name="q" placeholder="Найти своё устройство" autocomplete="off" maxlength="100"><button type="submit" aria-label="Найти"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></button></form>
+    <form class="header-search" role="search"><label class="sr-only" for="global-search">Поиск по каталогу</label><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><input id="global-search" name="q" placeholder="Поиск по каталогу" autocomplete="off" maxlength="100"><button type="submit" aria-label="Найти"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></button></form>
     <a class="compare-trigger" href="#/compare" aria-label="Открыть сравнение"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18m-5 0h10M4 7h16M5 7l-3 7h6L5 7Zm14 0-3 7h6l-3-7Z"/><path d="M2 14a3 3 0 0 0 6 0m8 0a3 3 0 0 0 6 0"/></svg><span class="compare-label">Сравнение</span><span id="compare-count">0</span></a>
     <button class="cart-trigger" data-action="open-cart" aria-label="Открыть корзину"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h2l2.5 11.5a2 2 0 0 0 2 1.5H18a2 2 0 0 0 2-1.6L21 7H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span class="cart-label">Корзина</span><span class="cart-count" aria-hidden="true"><rolling-number plain value="0"></rolling-number></span></button>
   </header>
   <button class="back-to-top" type="button" aria-label="Вернуться наверх" inert><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4m-6 6 6-6 6 6"/></svg></button>
   <main id="main" tabindex="-1"></main>
   <footer class="site-footer expanded-footer">
-  <div class="footer-top"><div><h2>Выбирайте с удовольствием.</h2><p>iPhone, Mac, iPad и AirPods — в одном месте.</p></div><a class="button primary" href="#/catalog">Перейти в каталог <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
-  <div class="footer-columns"><div class="footer-brand"><a class="wordmark" href="#/">ТехноМир<span>.</span></a><p>Магазин новой техники Apple.<br>На русском. В рублях.<br>С доставкой по России.</p><span class="footer-region">Россия / ₽</span></div>
-  <nav aria-label="Каталог в подвале"><h3>Устройства</h3><a href="#/catalog?category=iPhone">iPhone</a><a href="#/catalog?category=Mac">Mac</a><a href="#/catalog?category=iPad">iPad</a><a href="#/catalog?category=AirPods">AirPods</a><a href="#/catalog">Весь каталог ↗</a></nav>
-  <nav aria-label="Выбор устройства"><h3>Ваш выбор</h3><a href="#/compare">Сравнение моделей</a><button class="footer-link" data-action="open-cart">Корзина</button><a href="#/product/iphone-18-pro-max">Знакомство с iPhone 18 Pro Max</a><a href="#/catalog?max=70000">Устройства до 70 000 ₽</a></nav>
-  <nav aria-label="Помощь покупателю"><h3>Помощь</h3><a href="#/help">Доставка по России</a><a href="#/help">Оплата и оформление</a><a href="#/help">Комплектация и гарантия</a><button class="footer-link" data-action="about">О магазине</button></nav></div>
-  <div class="footer-meta"><span>© 2026 ТехноМир</span><span>Демонстрационный проект · цены и наличие условные · заказы не отправляются</span><a href="https://www.apple.com/" target="_blank" rel="noreferrer">Apple ↗</a></div>
+  <div data-reveal class="footer-columns"><div class="footer-brand"><a class="wordmark" href="#/">ТехноМир<span>.</span></a><p>Магазин новой техники Apple.</p></div>
+  <nav aria-label="Каталог в подвале"><h3>Устройства</h3><a href="#/catalog?category=iPhone">iPhone</a><a href="#/catalog?category=Mac">Mac</a><a href="#/catalog?category=iPad">iPad</a><a href="#/catalog?category=AirPods">AirPods</a><a href="#/catalog">Весь каталог</a></nav>
+  <nav aria-label="Выбор устройства"><h3>Покупки</h3><a href="#/compare">Сравнение моделей</a><button class="footer-link" data-action="open-cart">Корзина</button><a href="#/catalog?max=70000">Устройства до 70 000 ₽</a></nav>
+  <nav aria-label="Помощь покупателю"><h3>Помощь</h3><a href="#/help">Доставка, оплата и гарантия</a><button class="footer-link" data-action="about">О магазине</button></nav></div>
+  <div data-reveal class="footer-meta"><span>© 2026 ТехноМир</span><span>Демонстрационный магазин. Цены и наличие условные.</span><a href="https://www.apple.com/" target="_blank" rel="noreferrer">Apple ↗</a></div>
   </footer>
   <dialog id="cart-dialog" class="cart-dialog" aria-labelledby="cart-title"><div id="cart-content"></div></dialog>
   <dialog id="image-dialog" class="image-dialog" aria-label="Увеличенное изображение товара"><button class="icon-button close-image" data-action="close-image" aria-label="Закрыть изображение"></button><img id="lightbox-image" alt=""></dialog>

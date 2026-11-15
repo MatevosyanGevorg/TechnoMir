@@ -2,14 +2,27 @@ import { findProduct } from './catalog.js';
 import { icon, reducedMotion } from './components.js';
 
 export function rearrange(grid,change){
-  const before=new Map([...grid.children].map(el=>[el.dataset.productId,el.getBoundingClientRect()]));
+  if (reducedMotion()) { change(); return; }
+  const before = new Map([...grid.children]
+    .filter(element => element.dataset.productId && !element.classList.contains('reveal-pending'))
+    .map(element => [element.dataset.productId, { element, rect: element.getBoundingClientRect() }]));
   change();
-  if(reducedMotion())return;
-  [...grid.children].forEach((el,i)=>{
-    el.removeAttribute('data-reveal');el.classList.remove('reveal-pending');
-    const old=before.get(el.dataset.productId),next=el.getBoundingClientRect();
-    el.animate(old?[{transform:`translate(${old.x-next.x}px,${old.y-next.y}px) scale(${old.width/next.width},${old.height/next.height})`,transformOrigin:'top left'},{transform:'none',transformOrigin:'top left'}]:[{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],{duration:650,delay:old?0:i*35,easing:'cubic-bezier(.22,1,.36,1)'});
-  });
+  const retained = [...grid.children].filter(element => before.has(element.dataset.productId));
+  for (const element of retained) {
+    if (before.get(element.dataset.productId).element !== element) element.removeAttribute('data-reveal');
+    element.getAnimations().find(animation => animation.id === 'catalog-reorder')?.cancel();
+  }
+  const next = retained.map(element => [element, element.getBoundingClientRect()]);
+  for (const [element, rect] of next) {
+    const old = before.get(element.dataset.productId).rect;
+    if (old.bottom < 0 || old.top > innerHeight || !rect.width || !rect.height) continue;
+    if (old.x === rect.x && old.y === rect.y && old.width === rect.width && old.height === rect.height) continue;
+    const animation = element.animate([
+      { transform: `translate(${old.x - rect.x}px, ${old.y - rect.y}px) scale(${old.width / rect.width}, ${old.height / rect.height})`, transformOrigin: 'top left' },
+      { transform: 'none', transformOrigin: 'top left' },
+    ], { duration: 520, easing: 'cubic-bezier(.32,0,.24,1)' });
+    animation.id = 'catalog-reorder';
+  }
 }
 
 export function flyToCart(src,origin){
@@ -24,11 +37,10 @@ export function flyToCart(src,origin){
 
 export function carouselView(){
   const p=findProduct('iphone-18-pro-max');
-  return `<section class="color-carousel section-space" aria-roledescription="карусель" aria-label="Цвета iPhone 18 Pro Max"><div class="section-heading" data-reveal><div><span class="eyebrow">ВАШ ЦВЕТ. ВАШ ХАРАКТЕР.</span><h2>Какой сегодня ваш?</h2></div><p>Один iPhone. Четыре настроения.<br>Найдите то, что ближе.</p></div><div class="carousel-window" tabindex="0" aria-label="Цвета, листайте стрелками или свайпом">${p.colors.map((c,i)=>`<button class="color-slide ${i===0?'is-active':''}" data-slide="${i}" style="--color-wash:${['#f2e6e8','#e7eff3','#f1f1f0','#e6e6e8'][i]}" aria-label="${c.name}" aria-pressed="${i===0}"><span class="slide-number">0${i+1} / 04</span><img src="${c.image.replace('.webp','-small.webp')}" alt="iPhone 18 Pro Max, ${c.name}" loading="lazy"><span class="slide-name">${c.name}</span></button>`).join('')}</div><div class="carousel-bottom"><div class="carousel-controls"><button class="icon-button carousel-prev" aria-label="Предыдущий цвет">${icon('arrow')}</button><span><rolling-number id="color-counter" plain value="1"></rolling-number> <span class="muted">/ 4</span></span><button class="icon-button carousel-next" aria-label="Следующий цвет">${icon('arrow')}</button></div><div class="carousel-choice" aria-live="polite"><span id="carousel-color">iPhone 18 Pro Max · Бордовый</span><a id="carousel-link" class="arrow-link" href="#/product/iphone-18-pro-max?color=0">Выбрать этот цвет ${icon('arrow')}</a></div></div></section>`;
+  return `<section class="color-carousel section-space" aria-roledescription="карусель" aria-label="Цвета iPhone 18 Pro Max"><div data-reveal class="section-heading"><h2>Цвета iPhone 18 Pro Max</h2></div><div data-reveal class="carousel-window" tabindex="0" aria-label="Цвета, листайте стрелками или свайпом">${p.colors.map((c,i)=>`<button class="color-slide ${i===0?'is-active':''}" data-slide="${i}" style="--color-wash:${['#f2e6e8','#e7eff3','#f1f1f0','#e6e6e8'][i]}" aria-label="${c.name}" aria-pressed="${i===0}"><img src="${c.image.replace('.webp','-small.webp')}" alt="iPhone 18 Pro Max, ${c.name}" loading="lazy"><span class="slide-name">${c.name}</span></button>`).join('')}</div><div data-reveal class="carousel-bottom"><div class="carousel-controls"><button class="icon-button carousel-prev" aria-label="Предыдущий цвет">${icon('arrow')}</button><span><rolling-number id="color-counter" plain value="1"></rolling-number> <span class="muted">/ 4</span></span><button class="icon-button carousel-next" aria-label="Следующий цвет">${icon('arrow')}</button></div><div class="carousel-choice" aria-live="polite"><span id="carousel-color">iPhone 18 Pro Max · Бордовый</span><a id="carousel-link" class="arrow-link" href="#/product/iphone-18-pro-max?color=0">Выбрать этот цвет ${icon('arrow')}</a></div></div></section>`;
 }
 
 export function setupStoreMotion(){
-  if(!reducedMotion())document.querySelectorAll('.kinetic-line>span').forEach((el,i)=>el.animate([{transform:'translateY(115%)',opacity:0},{transform:'translateY(0)',opacity:1}],{duration:850,delay:70+i*100,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'}));
   const view=document.querySelector('.carousel-window');if(!view)return ()=>{};
   const slides=[...view.querySelectorAll('.color-slide')];let active=0,frame;
   const go=(i,instant=false)=>{active=Math.max(0,Math.min(slides.length-1,i));const frame=view.getBoundingClientRect(),slide=slides[active].getBoundingClientRect();const delta=slide.left+slide.width/2-frame.left-view.clientWidth/2;view.scrollTo({left:view.scrollLeft+delta,behavior:instant||reducedMotion()?'instant':'smooth'});};
